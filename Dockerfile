@@ -7,13 +7,14 @@ RUN apt-get update && apt-get install -y \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
+WORKDIR /workspace
+
 
 COPY requirements.txt .
-
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+RUN mim install mmengine "mmcv>=2.0.0,<2.2.0"
+RUN pip install "mmdet>=3.0.0"
 
-## Edit this thanks
-CMD ["python", "your_demo_script.py"]
+# Create a command prompt to start training
+CMD ["/bin/bash"]
