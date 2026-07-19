@@ -1,0 +1,7 @@
+path: ./datasets/dawn
+
+train: ./images/train
+val: ./images/test
+
+nc: 4
+names: ['bus', 'car', 'truck', 'van']

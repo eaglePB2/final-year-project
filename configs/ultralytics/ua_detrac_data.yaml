@@ -1,0 +1,8 @@
+path: ./datasets/UA-DETRAC
+
+train: ./images/train
+val: ./images/val
+test: ./images/test
+
+nc: 4
+names: ['bus', 'car', 'truck', 'van']
