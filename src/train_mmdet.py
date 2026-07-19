@@ -15,12 +15,11 @@ def main():
     print(f"[-] Loading MMDetection configuration from: {args.config}")
     cfg = Config.fromfile(args.config)
     
-    # 动态拼接输出目录：outputs/mmdetection/配置文件名
     config_name = os.path.splitext(os.path.basename(args.config))[0]
     cfg.work_dir = os.path.join(args.work_dir, config_name)
     
     print(f"[-] Initializing Runner. Output directory set to: {cfg.work_dir}")
-    # 框架引擎接管一切
+
     runner = Runner.from_cfg(cfg)
     
     print("[*] Starting training...")

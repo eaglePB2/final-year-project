@@ -1,14 +1,4 @@
-# _base_/dawn_data.py
-
-import sys
-from pathlib import Path
-
-# 动态寻找项目根目录并导入 config
-sys.path.append(str(Path(__file__).resolve().parents[3])) 
-from config import DAWN_DIR
-
-# 将获取到的绝对路径转为字符串给 MMDetection 使用
-DATA_ROOT = str(DAWN_DIR)
+DATA_ROOT = '/workspace/data/dawn'
 
 dataset_type = 'CocoDataset'
 metainfo = dict(classes=('bus', 'car', 'truck', 'van'))
@@ -30,9 +20,6 @@ val_pipeline = [
     dict(type='PackDetInputs', meta_keys=('img_id', 'img_path', 'ori_shape', 'img_shape', 'scale_factor', 'pad_param'))
 ]
 
-test_pipeline = val_pipeline.copy() # val == test config
-
-
 # DataLoaders List
 train_dataloader = dict(
     batch_size=2, num_workers=1,
@@ -51,3 +38,7 @@ val_dataloader = dict(
 
 # Evaluator List
 val_evaluator = dict(type='CocoMetric', ann_file=DATA_ROOT + '/coco_annotations/dawn_test_coco.json', metric='bbox')
+
+
+test_dataloader = val_dataloader
+test_evaluator = val_evaluator
