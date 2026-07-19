@@ -1,13 +1,17 @@
-# 继承基准配置 (这里使用的是经典的 R-50 FPN)
 _base_ = [
-    'mmdet::fcos/fcos_r50-caffe_fpn_gn-head_1x_coco.py'
+    './_base_/custom_model/fcos.py',
+    './_base_/datasets_config/ua_detrac_data.py',
 ]
 
 # 覆盖必要的参数以适应你的硬件
-DATA_ROOT = r"C:\Users\Ho Yi En\Desktop\Final Year Project\datasets\UA-DETRAC" # 【重要】改为你的绝对路径
+load_from = '/workspace/outputs/mmdetection/cascade-rcnn_dawn_finetuned/best_coco_bbox_mAP_epoch_1.pth'
 
-dataset_type = 'CocoDataset' # 明确指定使用 COCO 格式
-metainfo = dict(classes=('bus', 'car', 'truck', 'van'))
+train_dataloader = None
+train_cfg = None
+optim_wrapper = None
+val_dataloader = None
+val_cfg = None
+val_evaluator = None
 
 test_pipeline = [
     dict(type='LoadImageFromFile'),
@@ -17,24 +21,5 @@ test_pipeline = [
     dict(type='PackDetInputs', meta_keys=('img_id', 'img_path', 'ori_shape', 'img_shape', 'scale_factor', 'pad_param'))
 ]
 
-test_dataloader = dict(
-    batch_size=2,        # 验证集 batch 更小，保显存
-    num_workers=1,
-    dataset=dict(
-        type=dataset_type,
-        data_root=DATA_ROOT,
-        metainfo=metainfo,
-        ann_file='coco_annotations/instances_test.json',
-        data_prefix=dict(img='images/test/'),
-        pipeline=test_pipeline))
-
-test_evaluator = dict(type='CocoMetric', ann_file=DATA_ROOT + '/coco_annotations/instances_test.json', metric='bbox')
-
-
-model = dict(
-    bbox_head=dict(
-        num_classes=4  # 只有一层 head，直接覆盖即可
-    )
-)
-
 test_cfg = dict(type='TestLoop')
+default_scope = 'mmdet'
