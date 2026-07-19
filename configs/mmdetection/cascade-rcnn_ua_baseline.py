@@ -1,8 +1,3 @@
-import sys
-import os
-
-sys.path.append(os.path.abspath(os.path.dirname(__name__)))
-
 _base_ = [
     './_base_/custom_model/cascade-rcnn.py',
     './_base_/datasets/ua_detrac_data.py'

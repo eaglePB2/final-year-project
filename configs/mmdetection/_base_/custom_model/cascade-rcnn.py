@@ -1,5 +1,10 @@
 # _base_/custom_model/cascade-rcnn.py
-_base_ = ['mmdet::cascade_rcnn/cascade-rcnn_r50_fpn_1x_coco.py']
+_base_ = [
+    'mmdet::_base_/models/cascade-rcnn_r50_fpn.py', # - model
+    # 'mmdet::_base_/datasets/coco_detection.py', # - model (overridden by our custom dataset)
+    'mmdet::_base_/schedules/schedule_1x.py', # - schedule
+    'mmdet::_base_/default_runtime.py' # - runtime
+]
 
 num_classes = 4
 
