@@ -1,0 +1,11 @@
+Model,Architecture,mAP@50,mAP@50-95
+YOLOv8m,One-stage,0.832,0.548
+YOLOv10m,One-stage,0.826,0.538
+YOLOv11m,One-stage,0.807,0.524
+YOLOv26m,One-stage,0.839,0.549
+FCOS,One-stage,0.538,0.356
+Cascade R-CNN,Two-stage,0.515,0.337
+Faster R-CNN,Two-stage,0.529,0.35
+Sparse R-CNN,Two-stage,0.284,0.17
+RT-DETR,Transformer,0.606,0.421
+DINO,Transformer,0.433,0.269

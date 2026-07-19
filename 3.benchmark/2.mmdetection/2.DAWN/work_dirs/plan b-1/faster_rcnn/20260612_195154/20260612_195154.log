@@ -1,0 +1,1176 @@
+2026/06/12 19:51:55 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 1341527288
+    GPU 0: NVIDIA GeForce RTX 4060
+    CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8
+    NVCC: Cuda compilation tools, release 12.8, V12.8.93
+    GCC: n/a
+    PyTorch: 2.1.0+cu118
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 199711
+  - MSVC 192930151
+  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.7
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=8.7.0, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /bigobj /FS -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /utf-8 /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=OFF, TORCH_VERSION=2.1.0, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.0+cu118
+    OpenCV: 4.13.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 1341527288
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/06/12 19:51:55 - mmengine - INFO - Config:
+DATA_ROOT = 'C:\\Users\\Ho Yi En\\Desktop\\Final Year Project\\datasets\\dawn_finetune'
+dataset_type = 'CocoDataset'
+default_hooks = dict(
+    checkpoint=dict(_scope_='mmdet', interval=1, type='CheckpointHook'),
+    logger=dict(_scope_='mmdet', interval=50, type='LoggerHook'),
+    param_scheduler=dict(_scope_='mmdet', type='ParamSchedulerHook'),
+    sampler_seed=dict(_scope_='mmdet', type='DistSamplerSeedHook'),
+    timer=dict(_scope_='mmdet', type='IterTimerHook'),
+    visualization=dict(_scope_='mmdet', type='DetVisualizationHook'))
+default_scope = 'mmdet'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+launcher = 'none'
+load_from = 'best_model/faster_rcnn_best.pth'
+log_level = 'INFO'
+log_processor = dict(
+    _scope_='mmdet', by_epoch=True, type='LogProcessor', window_size=50)
+metainfo = dict(classes=(
+    'bus',
+    'car',
+    'truck',
+    'van',
+))
+model = dict(
+    _scope_='mmdet',
+    backbone=dict(
+        depth=50,
+        frozen_stages=1,
+        init_cfg=dict(checkpoint='torchvision://resnet50', type='Pretrained'),
+        norm_cfg=dict(requires_grad=True, type='BN'),
+        norm_eval=True,
+        num_stages=4,
+        out_indices=(
+            0,
+            1,
+            2,
+            3,
+        ),
+        style='pytorch',
+        type='ResNet'),
+    data_preprocessor=dict(
+        bgr_to_rgb=True,
+        mean=[
+            123.675,
+            116.28,
+            103.53,
+        ],
+        pad_size_divisor=32,
+        std=[
+            58.395,
+            57.12,
+            57.375,
+        ],
+        type='DetDataPreprocessor'),
+    neck=dict(
+        in_channels=[
+            256,
+            512,
+            1024,
+            2048,
+        ],
+        num_outs=5,
+        out_channels=256,
+        type='FPN'),
+    roi_head=dict(
+        bbox_head=dict(
+            bbox_coder=dict(
+                target_means=[
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                ],
+                target_stds=[
+                    0.1,
+                    0.1,
+                    0.2,
+                    0.2,
+                ],
+                type='DeltaXYWHBBoxCoder'),
+            fc_out_channels=1024,
+            in_channels=256,
+            loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+            loss_cls=dict(
+                loss_weight=1.0, type='CrossEntropyLoss', use_sigmoid=False),
+            num_classes=4,
+            reg_class_agnostic=False,
+            roi_feat_size=7,
+            type='Shared2FCBBoxHead'),
+        bbox_roi_extractor=dict(
+            featmap_strides=[
+                4,
+                8,
+                16,
+                32,
+            ],
+            out_channels=256,
+            roi_layer=dict(output_size=7, sampling_ratio=0, type='RoIAlign'),
+            type='SingleRoIExtractor'),
+        type='StandardRoIHead'),
+    rpn_head=dict(
+        anchor_generator=dict(
+            ratios=[
+                0.5,
+                1.0,
+                2.0,
+            ],
+            scales=[
+                8,
+            ],
+            strides=[
+                4,
+                8,
+                16,
+                32,
+                64,
+            ],
+            type='AnchorGenerator'),
+        bbox_coder=dict(
+            target_means=[
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ],
+            target_stds=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            type='DeltaXYWHBBoxCoder'),
+        feat_channels=256,
+        in_channels=256,
+        loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+        loss_cls=dict(
+            loss_weight=1.0, type='CrossEntropyLoss', use_sigmoid=True),
+        type='RPNHead'),
+    test_cfg=dict(
+        rcnn=dict(
+            max_per_img=100,
+            nms=dict(iou_threshold=0.5, type='nms'),
+            score_thr=0.05),
+        rpn=dict(
+            max_per_img=1000,
+            min_bbox_size=0,
+            nms=dict(iou_threshold=0.7, type='nms'),
+            nms_pre=1000)),
+    train_cfg=dict(
+        rcnn=dict(
+            assigner=dict(
+                ignore_iof_thr=-1,
+                match_low_quality=False,
+                min_pos_iou=0.5,
+                neg_iou_thr=0.5,
+                pos_iou_thr=0.5,
+                type='MaxIoUAssigner'),
+            debug=False,
+            pos_weight=-1,
+            sampler=dict(
+                add_gt_as_proposals=True,
+                neg_pos_ub=-1,
+                num=512,
+                pos_fraction=0.25,
+                type='RandomSampler')),
+        rpn=dict(
+            allowed_border=-1,
+            assigner=dict(
+                ignore_iof_thr=-1,
+                match_low_quality=True,
+                min_pos_iou=0.3,
+                neg_iou_thr=0.3,
+                pos_iou_thr=0.7,
+                type='MaxIoUAssigner'),
+            debug=False,
+            pos_weight=-1,
+            sampler=dict(
+                add_gt_as_proposals=False,
+                neg_pos_ub=-1,
+                num=256,
+                pos_fraction=0.5,
+                type='RandomSampler')),
+        rpn_proposal=dict(
+            max_per_img=1000,
+            min_bbox_size=0,
+            nms=dict(iou_threshold=0.7, type='nms'),
+            nms_pre=2000)),
+    type='FasterRCNN')
+optim_wrapper = dict(
+    optimizer=dict(lr=0.02, momentum=0.9, type='SGD', weight_decay=0.0001))
+param_scheduler = [
+    dict(
+        begin=0, by_epoch=False, end=500, start_factor=0.001, type='LinearLR'),
+    dict(
+        begin=0,
+        by_epoch=True,
+        end=10,
+        gamma=0.1,
+        milestones=[
+            7,
+            9,
+        ],
+        type='MultiStepLR'),
+]
+resume = False
+train_cfg = dict(max_epochs=10, type='EpochBasedTrainLoop', val_interval=1)
+train_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='coco_annotations/dawn_train_coco.json',
+        data_prefix=dict(img='images/train/'),
+        data_root=
+        'C:\\Users\\Ho Yi En\\Desktop\\Final Year Project\\datasets\\dawn_finetune',
+        metainfo=dict(classes=(
+            'bus',
+            'car',
+            'truck',
+            'van',
+        )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='PackDetInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=1)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='PackDetInputs'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='coco_annotations/dawn_test_coco.json',
+        data_prefix=dict(img='images/test/'),
+        data_root=
+        'C:\\Users\\Ho Yi En\\Desktop\\Final Year Project\\datasets\\dawn_finetune',
+        metainfo=dict(classes=(
+            'bus',
+            'car',
+            'truck',
+            'van',
+        )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                    'pad_param',
+                ),
+                type='PackDetInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=1)
+val_evaluator = dict(
+    ann_file=
+    'C:\\Users\\Ho Yi En\\Desktop\\Final Year Project\\datasets\\dawn_finetune/coco_annotations/dawn_test_coco.json',
+    metric='bbox',
+    type='CocoMetric')
+val_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+            'pad_param',
+        ),
+        type='PackDetInputs'),
+]
+vis_backends = [
+    dict(_scope_='mmdet', type='LocalVisBackend'),
+]
+visualizer = dict(
+    _scope_='mmdet',
+    name='visualizer',
+    type='DetLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = './work_dirs\\faster_rcnn_ua'
+
+2026/06/12 19:51:56 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/06/12 19:51:56 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/06/12 19:51:57 - mmengine - INFO - load model from: torchvision://resnet50
+2026/06/12 19:51:57 - mmengine - INFO - Loads checkpoint by torchvision backend from path: torchvision://resnet50
+2026/06/12 19:51:57 - mmengine - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: fc.weight, fc.bias
+
+Name of parameter - Initialization information
+
+backbone.conv1.weight - torch.Size([64, 3, 7, 7]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.1.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.1.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.1.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.1.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+neck.lateral_convs.0.conv.weight - torch.Size([256, 256, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.lateral_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.lateral_convs.1.conv.weight - torch.Size([256, 512, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.lateral_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.lateral_convs.2.conv.weight - torch.Size([256, 1024, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.lateral_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.lateral_convs.3.conv.weight - torch.Size([256, 2048, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.lateral_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.fpn_convs.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.fpn_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.fpn_convs.1.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.fpn_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.fpn_convs.2.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.fpn_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+neck.fpn_convs.3.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.fpn_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of FasterRCNN  
+
+rpn_head.rpn_conv.weight - torch.Size([256, 256, 3, 3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+rpn_head.rpn_conv.bias - torch.Size([256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+rpn_head.rpn_cls.weight - torch.Size([3, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+rpn_head.rpn_cls.bias - torch.Size([3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+rpn_head.rpn_reg.weight - torch.Size([12, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+rpn_head.rpn_reg.bias - torch.Size([12]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+roi_head.bbox_head.fc_cls.weight - torch.Size([5, 1024]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+roi_head.bbox_head.fc_cls.bias - torch.Size([5]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+roi_head.bbox_head.fc_reg.weight - torch.Size([16, 1024]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+roi_head.bbox_head.fc_reg.bias - torch.Size([16]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+roi_head.bbox_head.shared_fcs.0.weight - torch.Size([1024, 12544]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+roi_head.bbox_head.shared_fcs.0.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+roi_head.bbox_head.shared_fcs.1.weight - torch.Size([1024, 1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+roi_head.bbox_head.shared_fcs.1.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+2026/06/12 19:51:57 - mmengine - INFO - Load checkpoint from best_model/faster_rcnn_best.pth
+2026/06/12 19:51:57 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/06/12 19:51:57 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+2026/06/12 19:51:57 - mmengine - INFO - Checkpoints will be saved to C:\Users\Ho Yi En\Desktop\Final Year Project\benchmark_dawn\two_stage_detectors\work_dirs\faster_rcnn_ua.
+2026/06/12 19:52:08 - mmengine - INFO - Epoch(train)  [1][ 50/319]  lr: 1.9820e-03  eta: 0:11:09  time: 0.2133  data_time: 0.0492  memory: 1677  loss: 1.4511  loss_rpn_cls: 0.5531  loss_rpn_bbox: 0.0526  loss_cls: 0.6349  acc: 92.1875  loss_bbox: 0.2105
+2026/06/12 19:52:16 - mmengine - INFO - Epoch(train)  [1][100/319]  lr: 3.9840e-03  eta: 0:09:31  time: 0.1563  data_time: 0.0013  memory: 1677  loss: 0.7461  loss_rpn_cls: 0.0750  loss_rpn_bbox: 0.0371  loss_cls: 0.2823  acc: 86.1328  loss_bbox: 0.3517
+2026/06/12 19:52:24 - mmengine - INFO - Epoch(train)  [1][150/319]  lr: 5.9860e-03  eta: 0:08:54  time: 0.1581  data_time: 0.0015  memory: 1677  loss: 0.8266  loss_rpn_cls: 0.0682  loss_rpn_bbox: 0.0442  loss_cls: 0.3018  acc: 89.5508  loss_bbox: 0.4124
+2026/06/12 19:52:32 - mmengine - INFO - Epoch(train)  [1][200/319]  lr: 7.9880e-03  eta: 0:08:38  time: 0.1652  data_time: 0.0017  memory: 1677  loss: 0.6698  loss_rpn_cls: 0.0653  loss_rpn_bbox: 0.0386  loss_cls: 0.2508  acc: 91.2109  loss_bbox: 0.3152
+2026/06/12 19:52:41 - mmengine - INFO - Epoch(train)  [1][250/319]  lr: 9.9900e-03  eta: 0:08:31  time: 0.1775  data_time: 0.0015  memory: 1677  loss: 0.5625  loss_rpn_cls: 0.0445  loss_rpn_bbox: 0.0271  loss_cls: 0.2230  acc: 93.6523  loss_bbox: 0.2679
+2026/06/12 19:52:50 - mmengine - INFO - Epoch(train)  [1][300/319]  lr: 1.1992e-02  eta: 0:08:27  time: 0.1835  data_time: 0.0018  memory: 1677  loss: 0.5186  loss_rpn_cls: 0.0360  loss_rpn_bbox: 0.0276  loss_cls: 0.1988  acc: 97.2656  loss_bbox: 0.2562
+2026/06/12 19:52:54 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:52:54 - mmengine - INFO - Saving checkpoint at 1 epochs
+2026/06/12 19:53:02 - mmengine - INFO - Epoch(val)  [1][50/79]    eta: 0:00:03  time: 0.1321  data_time: 0.0497  memory: 1676  
+2026/06/12 19:53:04 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:53:05 - mmengine - INFO - bbox_mAP_copypaste: 0.190 0.321 0.206 0.102 0.160 0.281
+2026/06/12 19:53:05 - mmengine - INFO - Epoch(val) [1][79/79]    coco/bbox_mAP: 0.1900  coco/bbox_mAP_50: 0.3210  coco/bbox_mAP_75: 0.2060  coco/bbox_mAP_s: 0.1020  coco/bbox_mAP_m: 0.1600  coco/bbox_mAP_l: 0.2810  data_time: 0.0318  time: 0.1126
+2026/06/12 19:53:16 - mmengine - INFO - Epoch(train)  [2][ 50/319]  lr: 1.4755e-02  eta: 0:08:37  time: 0.2305  data_time: 0.0491  memory: 1677  loss: 0.5333  loss_rpn_cls: 0.0385  loss_rpn_bbox: 0.0337  loss_cls: 0.2061  acc: 89.8438  loss_bbox: 0.2550
+2026/06/12 19:53:25 - mmengine - INFO - Epoch(train)  [2][100/319]  lr: 1.6757e-02  eta: 0:08:27  time: 0.1810  data_time: 0.0015  memory: 1677  loss: 0.4952  loss_rpn_cls: 0.0439  loss_rpn_bbox: 0.0319  loss_cls: 0.1886  acc: 94.3359  loss_bbox: 0.2309
+2026/06/12 19:53:34 - mmengine - INFO - Epoch(train)  [2][150/319]  lr: 1.8759e-02  eta: 0:08:17  time: 0.1819  data_time: 0.0016  memory: 1677  loss: 0.6006  loss_rpn_cls: 0.0570  loss_rpn_bbox: 0.0407  loss_cls: 0.2171  acc: 94.1406  loss_bbox: 0.2857
+2026/06/12 19:53:43 - mmengine - INFO - Epoch(train)  [2][200/319]  lr: 2.0000e-02  eta: 0:08:09  time: 0.1839  data_time: 0.0018  memory: 1677  loss: 0.5418  loss_rpn_cls: 0.0421  loss_rpn_bbox: 0.0391  loss_cls: 0.1904  acc: 92.4805  loss_bbox: 0.2701
+2026/06/12 19:53:52 - mmengine - INFO - Epoch(train)  [2][250/319]  lr: 2.0000e-02  eta: 0:07:58  time: 0.1780  data_time: 0.0018  memory: 1677  loss: 0.4511  loss_rpn_cls: 0.0346  loss_rpn_bbox: 0.0256  loss_cls: 0.1712  acc: 95.2148  loss_bbox: 0.2197
+2026/06/12 19:54:01 - mmengine - INFO - Epoch(train)  [2][300/319]  lr: 2.0000e-02  eta: 0:07:48  time: 0.1785  data_time: 0.0017  memory: 1677  loss: 0.4376  loss_rpn_cls: 0.0238  loss_rpn_bbox: 0.0253  loss_cls: 0.1656  acc: 97.1680  loss_bbox: 0.2230
+2026/06/12 19:54:05 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:54:05 - mmengine - INFO - Saving checkpoint at 2 epochs
+2026/06/12 19:54:13 - mmengine - INFO - Epoch(val)  [2][50/79]    eta: 0:00:03  time: 0.1306  data_time: 0.0540  memory: 1676  
+2026/06/12 19:54:15 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:54:15 - mmengine - INFO - bbox_mAP_copypaste: 0.201 0.329 0.234 0.096 0.156 0.294
+2026/06/12 19:54:15 - mmengine - INFO - Epoch(val) [2][79/79]    coco/bbox_mAP: 0.2010  coco/bbox_mAP_50: 0.3290  coco/bbox_mAP_75: 0.2340  coco/bbox_mAP_s: 0.0960  coco/bbox_mAP_m: 0.1560  coco/bbox_mAP_l: 0.2940  data_time: 0.0342  time: 0.1095
+2026/06/12 19:54:27 - mmengine - INFO - Epoch(train)  [3][ 50/319]  lr: 2.0000e-02  eta: 0:07:43  time: 0.2255  data_time: 0.0482  memory: 1677  loss: 0.4871  loss_rpn_cls: 0.0288  loss_rpn_bbox: 0.0303  loss_cls: 0.1867  acc: 90.1367  loss_bbox: 0.2413
+2026/06/12 19:54:35 - mmengine - INFO - Epoch(train)  [3][100/319]  lr: 2.0000e-02  eta: 0:07:32  time: 0.1750  data_time: 0.0016  memory: 1677  loss: 0.4539  loss_rpn_cls: 0.0352  loss_rpn_bbox: 0.0308  loss_cls: 0.1699  acc: 93.7500  loss_bbox: 0.2180
+2026/06/12 19:54:44 - mmengine - INFO - Epoch(train)  [3][150/319]  lr: 2.0000e-02  eta: 0:07:22  time: 0.1768  data_time: 0.0018  memory: 1676  loss: 0.5383  loss_rpn_cls: 0.0430  loss_rpn_bbox: 0.0373  loss_cls: 0.1969  acc: 90.9180  loss_bbox: 0.2612
+2026/06/12 19:54:53 - mmengine - INFO - Epoch(train)  [3][200/319]  lr: 2.0000e-02  eta: 0:07:12  time: 0.1781  data_time: 0.0018  memory: 1676  loss: 0.4727  loss_rpn_cls: 0.0245  loss_rpn_bbox: 0.0325  loss_cls: 0.1643  acc: 91.3086  loss_bbox: 0.2514
+2026/06/12 19:55:02 - mmengine - INFO - Epoch(train)  [3][250/319]  lr: 2.0000e-02  eta: 0:07:02  time: 0.1766  data_time: 0.0016  memory: 1676  loss: 0.3980  loss_rpn_cls: 0.0219  loss_rpn_bbox: 0.0227  loss_cls: 0.1482  acc: 93.4570  loss_bbox: 0.2052
+2026/06/12 19:55:11 - mmengine - INFO - Epoch(train)  [3][300/319]  lr: 2.0000e-02  eta: 0:06:52  time: 0.1756  data_time: 0.0017  memory: 1677  loss: 0.3844  loss_rpn_cls: 0.0139  loss_rpn_bbox: 0.0221  loss_cls: 0.1416  acc: 96.2891  loss_bbox: 0.2067
+2026/06/12 19:55:14 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:55:14 - mmengine - INFO - Saving checkpoint at 3 epochs
+2026/06/12 19:55:22 - mmengine - INFO - Epoch(val)  [3][50/79]    eta: 0:00:03  time: 0.1240  data_time: 0.0470  memory: 1676  
+2026/06/12 19:55:24 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:55:24 - mmengine - INFO - bbox_mAP_copypaste: 0.236 0.397 0.252 0.129 0.200 0.328
+2026/06/12 19:55:24 - mmengine - INFO - Epoch(val) [3][79/79]    coco/bbox_mAP: 0.2360  coco/bbox_mAP_50: 0.3970  coco/bbox_mAP_75: 0.2520  coco/bbox_mAP_s: 0.1290  coco/bbox_mAP_m: 0.2000  coco/bbox_mAP_l: 0.3280  data_time: 0.0297  time: 0.1052
+2026/06/12 19:55:35 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:55:36 - mmengine - INFO - Epoch(train)  [4][ 50/319]  lr: 2.0000e-02  eta: 0:06:43  time: 0.2261  data_time: 0.0477  memory: 1677  loss: 0.4496  loss_rpn_cls: 0.0163  loss_rpn_bbox: 0.0283  loss_cls: 0.1690  acc: 92.9688  loss_bbox: 0.2359
+2026/06/12 19:55:45 - mmengine - INFO - Epoch(train)  [4][100/319]  lr: 2.0000e-02  eta: 0:06:33  time: 0.1767  data_time: 0.0019  memory: 1676  loss: 0.4006  loss_rpn_cls: 0.0236  loss_rpn_bbox: 0.0265  loss_cls: 0.1484  acc: 92.8711  loss_bbox: 0.2022
+2026/06/12 19:55:54 - mmengine - INFO - Epoch(train)  [4][150/319]  lr: 2.0000e-02  eta: 0:06:23  time: 0.1777  data_time: 0.0017  memory: 1677  loss: 0.4689  loss_rpn_cls: 0.0230  loss_rpn_bbox: 0.0344  loss_cls: 0.1671  acc: 92.7734  loss_bbox: 0.2443
+2026/06/12 19:56:02 - mmengine - INFO - Epoch(train)  [4][200/319]  lr: 2.0000e-02  eta: 0:06:14  time: 0.1779  data_time: 0.0018  memory: 1677  loss: 0.4428  loss_rpn_cls: 0.0217  loss_rpn_bbox: 0.0331  loss_cls: 0.1566  acc: 94.3359  loss_bbox: 0.2314
+2026/06/12 19:56:11 - mmengine - INFO - Epoch(train)  [4][250/319]  lr: 2.0000e-02  eta: 0:06:04  time: 0.1781  data_time: 0.0020  memory: 1676  loss: 0.3631  loss_rpn_cls: 0.0136  loss_rpn_bbox: 0.0210  loss_cls: 0.1390  acc: 95.4102  loss_bbox: 0.1895
+2026/06/12 19:56:20 - mmengine - INFO - Epoch(train)  [4][300/319]  lr: 2.0000e-02  eta: 0:05:54  time: 0.1782  data_time: 0.0016  memory: 1677  loss: 0.3395  loss_rpn_cls: 0.0071  loss_rpn_bbox: 0.0200  loss_cls: 0.1200  acc: 97.9492  loss_bbox: 0.1923
+2026/06/12 19:56:24 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:56:24 - mmengine - INFO - Saving checkpoint at 4 epochs
+2026/06/12 19:56:31 - mmengine - INFO - Epoch(val)  [4][50/79]    eta: 0:00:03  time: 0.1244  data_time: 0.0470  memory: 1677  
+2026/06/12 19:56:34 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:56:34 - mmengine - INFO - bbox_mAP_copypaste: 0.232 0.390 0.235 0.124 0.197 0.322
+2026/06/12 19:56:34 - mmengine - INFO - Epoch(val) [4][79/79]    coco/bbox_mAP: 0.2320  coco/bbox_mAP_50: 0.3900  coco/bbox_mAP_75: 0.2350  coco/bbox_mAP_s: 0.1240  coco/bbox_mAP_m: 0.1970  coco/bbox_mAP_l: 0.3220  data_time: 0.0297  time: 0.1055
+2026/06/12 19:56:45 - mmengine - INFO - Epoch(train)  [5][ 50/319]  lr: 2.0000e-02  eta: 0:05:45  time: 0.2264  data_time: 0.0479  memory: 1677  loss: 0.4120  loss_rpn_cls: 0.0126  loss_rpn_bbox: 0.0260  loss_cls: 0.1529  acc: 91.6016  loss_bbox: 0.2205
+2026/06/12 19:56:54 - mmengine - INFO - Epoch(train)  [5][100/319]  lr: 2.0000e-02  eta: 0:05:35  time: 0.1761  data_time: 0.0018  memory: 1676  loss: 0.3599  loss_rpn_cls: 0.0152  loss_rpn_bbox: 0.0241  loss_cls: 0.1388  acc: 96.1914  loss_bbox: 0.1818
+2026/06/12 19:57:03 - mmengine - INFO - Epoch(train)  [5][150/319]  lr: 2.0000e-02  eta: 0:05:25  time: 0.1773  data_time: 0.0019  memory: 1677  loss: 0.4340  loss_rpn_cls: 0.0169  loss_rpn_bbox: 0.0307  loss_cls: 0.1579  acc: 96.3867  loss_bbox: 0.2285
+2026/06/12 19:57:12 - mmengine - INFO - Epoch(train)  [5][200/319]  lr: 2.0000e-02  eta: 0:05:15  time: 0.1788  data_time: 0.0019  memory: 1677  loss: 0.4002  loss_rpn_cls: 0.0134  loss_rpn_bbox: 0.0305  loss_cls: 0.1392  acc: 94.4336  loss_bbox: 0.2171
+2026/06/12 19:57:21 - mmengine - INFO - Epoch(train)  [5][250/319]  lr: 2.0000e-02  eta: 0:05:06  time: 0.1778  data_time: 0.0018  memory: 1676  loss: 0.3325  loss_rpn_cls: 0.0128  loss_rpn_bbox: 0.0208  loss_cls: 0.1243  acc: 95.1172  loss_bbox: 0.1746
+2026/06/12 19:57:30 - mmengine - INFO - Epoch(train)  [5][300/319]  lr: 2.0000e-02  eta: 0:04:56  time: 0.1770  data_time: 0.0020  memory: 1677  loss: 0.3132  loss_rpn_cls: 0.0065  loss_rpn_bbox: 0.0197  loss_cls: 0.1068  acc: 97.7539  loss_bbox: 0.1802
+2026/06/12 19:57:33 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:57:33 - mmengine - INFO - Saving checkpoint at 5 epochs
+2026/06/12 19:57:41 - mmengine - INFO - Epoch(val)  [5][50/79]    eta: 0:00:03  time: 0.1301  data_time: 0.0530  memory: 1677  
+2026/06/12 19:57:43 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:57:44 - mmengine - INFO - bbox_mAP_copypaste: 0.241 0.412 0.259 0.121 0.207 0.339
+2026/06/12 19:57:44 - mmengine - INFO - Epoch(val) [5][79/79]    coco/bbox_mAP: 0.2410  coco/bbox_mAP_50: 0.4120  coco/bbox_mAP_75: 0.2590  coco/bbox_mAP_s: 0.1210  coco/bbox_mAP_m: 0.2070  coco/bbox_mAP_l: 0.3390  data_time: 0.0334  time: 0.1091
+2026/06/12 19:57:55 - mmengine - INFO - Epoch(train)  [6][ 50/319]  lr: 2.0000e-02  eta: 0:04:45  time: 0.2266  data_time: 0.0480  memory: 1676  loss: 0.3871  loss_rpn_cls: 0.0125  loss_rpn_bbox: 0.0269  loss_cls: 0.1376  acc: 92.6758  loss_bbox: 0.2100
+2026/06/12 19:58:04 - mmengine - INFO - Epoch(train)  [6][100/319]  lr: 2.0000e-02  eta: 0:04:36  time: 0.1754  data_time: 0.0020  memory: 1676  loss: 0.3182  loss_rpn_cls: 0.0115  loss_rpn_bbox: 0.0221  loss_cls: 0.1129  acc: 97.1680  loss_bbox: 0.1716
+2026/06/12 19:58:13 - mmengine - INFO - Epoch(train)  [6][150/319]  lr: 2.0000e-02  eta: 0:04:26  time: 0.1783  data_time: 0.0016  memory: 1677  loss: 0.4069  loss_rpn_cls: 0.0123  loss_rpn_bbox: 0.0298  loss_cls: 0.1454  acc: 94.7266  loss_bbox: 0.2194
+2026/06/12 19:58:21 - mmengine - INFO - Epoch(train)  [6][200/319]  lr: 2.0000e-02  eta: 0:04:17  time: 0.1779  data_time: 0.0017  memory: 1677  loss: 0.3636  loss_rpn_cls: 0.0095  loss_rpn_bbox: 0.0287  loss_cls: 0.1206  acc: 94.2383  loss_bbox: 0.2048
+2026/06/12 19:58:30 - mmengine - INFO - Epoch(train)  [6][250/319]  lr: 2.0000e-02  eta: 0:04:07  time: 0.1770  data_time: 0.0017  memory: 1677  loss: 0.3190  loss_rpn_cls: 0.0101  loss_rpn_bbox: 0.0197  loss_cls: 0.1166  acc: 95.8984  loss_bbox: 0.1726
+2026/06/12 19:58:39 - mmengine - INFO - Epoch(train)  [6][300/319]  lr: 2.0000e-02  eta: 0:03:58  time: 0.1782  data_time: 0.0019  memory: 1677  loss: 0.2806  loss_rpn_cls: 0.0046  loss_rpn_bbox: 0.0182  loss_cls: 0.0945  acc: 97.8516  loss_bbox: 0.1633
+2026/06/12 19:58:43 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:58:43 - mmengine - INFO - Saving checkpoint at 6 epochs
+2026/06/12 19:58:51 - mmengine - INFO - Epoch(val)  [6][50/79]    eta: 0:00:03  time: 0.1355  data_time: 0.0542  memory: 1677  
+2026/06/12 19:58:53 - mmengine - INFO - Evaluating bbox...
+2026/06/12 19:58:54 - mmengine - INFO - bbox_mAP_copypaste: 0.257 0.414 0.283 0.132 0.201 0.365
+2026/06/12 19:58:54 - mmengine - INFO - Epoch(val) [6][79/79]    coco/bbox_mAP: 0.2570  coco/bbox_mAP_50: 0.4140  coco/bbox_mAP_75: 0.2830  coco/bbox_mAP_s: 0.1320  coco/bbox_mAP_m: 0.2010  coco/bbox_mAP_l: 0.3650  data_time: 0.0342  time: 0.1138
+2026/06/12 19:59:06 - mmengine - INFO - Epoch(train)  [7][ 50/319]  lr: 2.0000e-02  eta: 0:03:47  time: 0.2397  data_time: 0.0505  memory: 1676  loss: 0.3474  loss_rpn_cls: 0.0065  loss_rpn_bbox: 0.0218  loss_cls: 0.1217  acc: 96.3867  loss_bbox: 0.1974
+2026/06/12 19:59:12 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:59:15 - mmengine - INFO - Epoch(train)  [7][100/319]  lr: 2.0000e-02  eta: 0:03:38  time: 0.1854  data_time: 0.0017  memory: 1676  loss: 0.2761  loss_rpn_cls: 0.0077  loss_rpn_bbox: 0.0209  loss_cls: 0.0959  acc: 97.1680  loss_bbox: 0.1516
+2026/06/12 19:59:24 - mmengine - INFO - Epoch(train)  [7][150/319]  lr: 2.0000e-02  eta: 0:03:28  time: 0.1847  data_time: 0.0018  memory: 1677  loss: 0.3491  loss_rpn_cls: 0.0089  loss_rpn_bbox: 0.0264  loss_cls: 0.1193  acc: 97.2656  loss_bbox: 0.1944
+2026/06/12 19:59:33 - mmengine - INFO - Epoch(train)  [7][200/319]  lr: 2.0000e-02  eta: 0:03:19  time: 0.1848  data_time: 0.0018  memory: 1677  loss: 0.3281  loss_rpn_cls: 0.0088  loss_rpn_bbox: 0.0255  loss_cls: 0.1021  acc: 94.6289  loss_bbox: 0.1917
+2026/06/12 19:59:43 - mmengine - INFO - Epoch(train)  [7][250/319]  lr: 2.0000e-02  eta: 0:03:10  time: 0.1821  data_time: 0.0016  memory: 1677  loss: 0.2750  loss_rpn_cls: 0.0064  loss_rpn_bbox: 0.0171  loss_cls: 0.0913  acc: 97.8516  loss_bbox: 0.1601
+2026/06/12 19:59:51 - mmengine - INFO - Epoch(train)  [7][300/319]  lr: 2.0000e-02  eta: 0:03:00  time: 0.1741  data_time: 0.0018  memory: 1676  loss: 0.2655  loss_rpn_cls: 0.0058  loss_rpn_bbox: 0.0163  loss_cls: 0.0853  acc: 98.6328  loss_bbox: 0.1581
+2026/06/12 19:59:55 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 19:59:55 - mmengine - INFO - Saving checkpoint at 7 epochs
+2026/06/12 20:00:02 - mmengine - INFO - Epoch(val)  [7][50/79]    eta: 0:00:03  time: 0.1298  data_time: 0.0526  memory: 1676  
+2026/06/12 20:00:05 - mmengine - INFO - Evaluating bbox...
+2026/06/12 20:00:05 - mmengine - INFO - bbox_mAP_copypaste: 0.282 0.458 0.328 0.123 0.206 0.412
+2026/06/12 20:00:05 - mmengine - INFO - Epoch(val) [7][79/79]    coco/bbox_mAP: 0.2820  coco/bbox_mAP_50: 0.4580  coco/bbox_mAP_75: 0.3280  coco/bbox_mAP_s: 0.1230  coco/bbox_mAP_m: 0.2060  coco/bbox_mAP_l: 0.4120  data_time: 0.0332  time: 0.1093
+2026/06/12 20:00:16 - mmengine - INFO - Epoch(train)  [8][ 50/319]  lr: 2.0000e-03  eta: 0:02:48  time: 0.2086  data_time: 0.0478  memory: 1676  loss: 0.3070  loss_rpn_cls: 0.0057  loss_rpn_bbox: 0.0205  loss_cls: 0.0964  acc: 94.7266  loss_bbox: 0.1843
+2026/06/12 20:00:23 - mmengine - INFO - Epoch(train)  [8][100/319]  lr: 2.0000e-03  eta: 0:02:38  time: 0.1570  data_time: 0.0017  memory: 1676  loss: 0.2576  loss_rpn_cls: 0.0058  loss_rpn_bbox: 0.0178  loss_cls: 0.0847  acc: 96.1914  loss_bbox: 0.1492
+2026/06/12 20:00:31 - mmengine - INFO - Epoch(train)  [8][150/319]  lr: 2.0000e-03  eta: 0:02:28  time: 0.1571  data_time: 0.0016  memory: 1676  loss: 0.2954  loss_rpn_cls: 0.0058  loss_rpn_bbox: 0.0222  loss_cls: 0.0917  acc: 98.2422  loss_bbox: 0.1756
+2026/06/12 20:00:39 - mmengine - INFO - Epoch(train)  [8][200/319]  lr: 2.0000e-03  eta: 0:02:19  time: 0.1582  data_time: 0.0016  memory: 1676  loss: 0.2719  loss_rpn_cls: 0.0045  loss_rpn_bbox: 0.0206  loss_cls: 0.0812  acc: 95.5078  loss_bbox: 0.1655
+2026/06/12 20:00:48 - mmengine - INFO - Epoch(train)  [8][250/319]  lr: 2.0000e-03  eta: 0:02:09  time: 0.1665  data_time: 0.0017  memory: 1676  loss: 0.2249  loss_rpn_cls: 0.0031  loss_rpn_bbox: 0.0138  loss_cls: 0.0713  acc: 98.7305  loss_bbox: 0.1367
+2026/06/12 20:00:56 - mmengine - INFO - Epoch(train)  [8][300/319]  lr: 2.0000e-03  eta: 0:02:00  time: 0.1660  data_time: 0.0016  memory: 1677  loss: 0.2158  loss_rpn_cls: 0.0023  loss_rpn_bbox: 0.0134  loss_cls: 0.0676  acc: 98.9258  loss_bbox: 0.1325
+2026/06/12 20:00:59 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 20:00:59 - mmengine - INFO - Saving checkpoint at 8 epochs
+2026/06/12 20:01:06 - mmengine - INFO - Epoch(val)  [8][50/79]    eta: 0:00:03  time: 0.1190  data_time: 0.0467  memory: 1676  
+2026/06/12 20:01:09 - mmengine - INFO - Evaluating bbox...
+2026/06/12 20:01:09 - mmengine - INFO - bbox_mAP_copypaste: 0.339 0.532 0.388 0.197 0.245 0.466
+2026/06/12 20:01:09 - mmengine - INFO - Epoch(val) [8][79/79]    coco/bbox_mAP: 0.3390  coco/bbox_mAP_50: 0.5320  coco/bbox_mAP_75: 0.3880  coco/bbox_mAP_s: 0.1970  coco/bbox_mAP_m: 0.2450  coco/bbox_mAP_l: 0.4660  data_time: 0.0296  time: 0.1001
+2026/06/12 20:01:20 - mmengine - INFO - Epoch(train)  [9][ 50/319]  lr: 2.0000e-03  eta: 0:01:47  time: 0.2133  data_time: 0.0477  memory: 1676  loss: 0.2500  loss_rpn_cls: 0.0034  loss_rpn_bbox: 0.0165  loss_cls: 0.0771  acc: 96.6797  loss_bbox: 0.1530
+2026/06/12 20:01:28 - mmengine - INFO - Epoch(train)  [9][100/319]  lr: 2.0000e-03  eta: 0:01:38  time: 0.1637  data_time: 0.0017  memory: 1676  loss: 0.2222  loss_rpn_cls: 0.0035  loss_rpn_bbox: 0.0156  loss_cls: 0.0695  acc: 97.8516  loss_bbox: 0.1336
+2026/06/12 20:01:36 - mmengine - INFO - Epoch(train)  [9][150/319]  lr: 2.0000e-03  eta: 0:01:29  time: 0.1630  data_time: 0.0016  memory: 1676  loss: 0.2540  loss_rpn_cls: 0.0036  loss_rpn_bbox: 0.0198  loss_cls: 0.0768  acc: 97.9492  loss_bbox: 0.1538
+2026/06/12 20:01:44 - mmengine - INFO - Epoch(train)  [9][200/319]  lr: 2.0000e-03  eta: 0:01:19  time: 0.1672  data_time: 0.0016  memory: 1676  loss: 0.2392  loss_rpn_cls: 0.0031  loss_rpn_bbox: 0.0188  loss_cls: 0.0706  acc: 96.4844  loss_bbox: 0.1467
+2026/06/12 20:01:53 - mmengine - INFO - Epoch(train)  [9][250/319]  lr: 2.0000e-03  eta: 0:01:10  time: 0.1662  data_time: 0.0018  memory: 1676  loss: 0.1994  loss_rpn_cls: 0.0020  loss_rpn_bbox: 0.0127  loss_cls: 0.0611  acc: 98.7305  loss_bbox: 0.1235
+2026/06/12 20:02:01 - mmengine - INFO - Epoch(train)  [9][300/319]  lr: 2.0000e-03  eta: 0:01:01  time: 0.1660  data_time: 0.0017  memory: 1676  loss: 0.1939  loss_rpn_cls: 0.0020  loss_rpn_bbox: 0.0121  loss_cls: 0.0603  acc: 99.1211  loss_bbox: 0.1195
+2026/06/12 20:02:04 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 20:02:04 - mmengine - INFO - Saving checkpoint at 9 epochs
+2026/06/12 20:02:11 - mmengine - INFO - Epoch(val)  [9][50/79]    eta: 0:00:03  time: 0.1149  data_time: 0.0458  memory: 1676  
+2026/06/12 20:02:13 - mmengine - INFO - Evaluating bbox...
+2026/06/12 20:02:14 - mmengine - INFO - bbox_mAP_copypaste: 0.334 0.518 0.378 0.194 0.242 0.466
+2026/06/12 20:02:14 - mmengine - INFO - Epoch(val) [9][79/79]    coco/bbox_mAP: 0.3340  coco/bbox_mAP_50: 0.5180  coco/bbox_mAP_75: 0.3780  coco/bbox_mAP_s: 0.1940  coco/bbox_mAP_m: 0.2420  coco/bbox_mAP_l: 0.4660  data_time: 0.0290  time: 0.0964
+2026/06/12 20:02:24 - mmengine - INFO - Epoch(train) [10][ 50/319]  lr: 2.0000e-04  eta: 0:00:49  time: 0.2071  data_time: 0.0465  memory: 1676  loss: 0.2275  loss_rpn_cls: 0.0025  loss_rpn_bbox: 0.0154  loss_cls: 0.0679  acc: 97.7539  loss_bbox: 0.1417
+2026/06/12 20:02:32 - mmengine - INFO - Epoch(train) [10][100/319]  lr: 2.0000e-04  eta: 0:00:39  time: 0.1588  data_time: 0.0018  memory: 1676  loss: 0.2075  loss_rpn_cls: 0.0037  loss_rpn_bbox: 0.0149  loss_cls: 0.0659  acc: 98.1445  loss_bbox: 0.1230
+2026/06/12 20:02:36 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 20:02:40 - mmengine - INFO - Epoch(train) [10][150/319]  lr: 2.0000e-04  eta: 0:00:30  time: 0.1595  data_time: 0.0015  memory: 1676  loss: 0.2321  loss_rpn_cls: 0.0032  loss_rpn_bbox: 0.0188  loss_cls: 0.0680  acc: 98.4375  loss_bbox: 0.1421
+2026/06/12 20:02:48 - mmengine - INFO - Epoch(train) [10][200/319]  lr: 2.0000e-04  eta: 0:00:21  time: 0.1657  data_time: 0.0016  memory: 1676  loss: 0.2171  loss_rpn_cls: 0.0024  loss_rpn_bbox: 0.0177  loss_cls: 0.0623  acc: 96.3867  loss_bbox: 0.1347
+2026/06/12 20:02:56 - mmengine - INFO - Epoch(train) [10][250/319]  lr: 2.0000e-04  eta: 0:00:12  time: 0.1670  data_time: 0.0017  memory: 1676  loss: 0.1790  loss_rpn_cls: 0.0024  loss_rpn_bbox: 0.0118  loss_cls: 0.0534  acc: 99.0234  loss_bbox: 0.1114
+2026/06/12 20:03:05 - mmengine - INFO - Epoch(train) [10][300/319]  lr: 2.0000e-04  eta: 0:00:03  time: 0.1674  data_time: 0.0018  memory: 1677  loss: 0.1765  loss_rpn_cls: 0.0017  loss_rpn_bbox: 0.0111  loss_cls: 0.0547  acc: 99.1211  loss_bbox: 0.1090
+2026/06/12 20:03:08 - mmengine - INFO - Exp name: faster_rcnn_ua_20260612_195154
+2026/06/12 20:03:08 - mmengine - INFO - Saving checkpoint at 10 epochs
+2026/06/12 20:03:16 - mmengine - INFO - Epoch(val) [10][50/79]    eta: 0:00:03  time: 0.1274  data_time: 0.0569  memory: 1676  
+2026/06/12 20:03:18 - mmengine - INFO - Evaluating bbox...
+2026/06/12 20:03:18 - mmengine - INFO - bbox_mAP_copypaste: 0.337 0.515 0.370 0.203 0.241 0.473
+2026/06/12 20:03:18 - mmengine - INFO - Epoch(val) [10][79/79]    coco/bbox_mAP: 0.3370  coco/bbox_mAP_50: 0.5150  coco/bbox_mAP_75: 0.3700  coco/bbox_mAP_s: 0.2030  coco/bbox_mAP_m: 0.2410  coco/bbox_mAP_l: 0.4730  data_time: 0.0359  time: 0.1047

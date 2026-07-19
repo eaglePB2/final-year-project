@@ -1,0 +1,2081 @@
+2026/06/01 11:44:55 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 432382966
+    GPU 0: NVIDIA GeForce RTX 4060
+    CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8
+    NVCC: Cuda compilation tools, release 12.8, V12.8.93
+    GCC: n/a
+    PyTorch: 2.1.0+cu118
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 199711
+  - MSVC 192930151
+  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.7
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=8.7.0, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /bigobj /FS -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /utf-8 /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=OFF, TORCH_VERSION=2.1.0, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.0+cu118
+    OpenCV: 4.13.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 432382966
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/06/01 11:44:56 - mmengine - INFO - Config:
+DATA_ROOT = 'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC'
+auto_scale_lr = dict(base_batch_size=32)
+backend_args = None
+data_root = 'data/coco/'
+dataset_type = 'CocoDataset'
+default_hooks = dict(
+    checkpoint=dict(_scope_='mmdet', interval=1, type='CheckpointHook'),
+    logger=dict(_scope_='mmdet', interval=50, type='LoggerHook'),
+    param_scheduler=dict(_scope_='mmdet', type='ParamSchedulerHook'),
+    sampler_seed=dict(_scope_='mmdet', type='DistSamplerSeedHook'),
+    timer=dict(_scope_='mmdet', type='IterTimerHook'),
+    visualization=dict(_scope_='mmdet', type='DetVisualizationHook'))
+default_scope = 'mmdet'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+load_from = 'https://download.openmmlab.com/mmdetection/v3.0/deformable_detr/deformable-detr_r50_16xb2-50e_coco/deformable-detr_r50_16xb2-50e_coco_20221029_210934-6bc7d21b.pth'
+log_level = 'INFO'
+log_processor = dict(
+    _scope_='mmdet', by_epoch=True, type='LogProcessor', window_size=50)
+max_epochs = 50
+metainfo = dict(classes=(
+    'bus',
+    'car',
+    'truck',
+    'van',
+))
+model = dict(
+    _scope_='mmdet',
+    as_two_stage=False,
+    backbone=dict(
+        depth=50,
+        frozen_stages=1,
+        init_cfg=dict(checkpoint='torchvision://resnet50', type='Pretrained'),
+        norm_cfg=dict(requires_grad=False, type='BN'),
+        norm_eval=True,
+        num_stages=4,
+        out_indices=(
+            1,
+            2,
+            3,
+        ),
+        style='pytorch',
+        type='ResNet'),
+    bbox_head=dict(
+        loss_bbox=dict(loss_weight=5.0, type='L1Loss'),
+        loss_cls=dict(
+            alpha=0.25,
+            gamma=2.0,
+            loss_weight=2.0,
+            type='FocalLoss',
+            use_sigmoid=True),
+        loss_iou=dict(loss_weight=2.0, type='GIoULoss'),
+        num_classes=4,
+        sync_cls_avg_factor=True,
+        type='DeformableDETRHead'),
+    data_preprocessor=dict(
+        bgr_to_rgb=True,
+        mean=[
+            123.675,
+            116.28,
+            103.53,
+        ],
+        pad_size_divisor=1,
+        std=[
+            58.395,
+            57.12,
+            57.375,
+        ],
+        type='DetDataPreprocessor'),
+    decoder=dict(
+        layer_cfg=dict(
+            cross_attn_cfg=dict(batch_first=True, embed_dims=256),
+            ffn_cfg=dict(
+                embed_dims=256, feedforward_channels=1024, ffn_drop=0.1),
+            self_attn_cfg=dict(
+                batch_first=True, dropout=0.1, embed_dims=256, num_heads=8)),
+        num_layers=6,
+        post_norm_cfg=None,
+        return_intermediate=True),
+    encoder=dict(
+        layer_cfg=dict(
+            ffn_cfg=dict(
+                embed_dims=256, feedforward_channels=1024, ffn_drop=0.1),
+            self_attn_cfg=dict(batch_first=True, embed_dims=256)),
+        num_layers=6),
+    neck=dict(
+        act_cfg=None,
+        in_channels=[
+            512,
+            1024,
+            2048,
+        ],
+        kernel_size=1,
+        norm_cfg=dict(num_groups=32, type='GN'),
+        num_outs=4,
+        out_channels=256,
+        type='ChannelMapper'),
+    num_feature_levels=4,
+    num_queries=300,
+    positional_encoding=dict(normalize=True, num_feats=128, offset=-0.5),
+    test_cfg=dict(max_per_img=100),
+    train_cfg=dict(
+        assigner=dict(
+            match_costs=[
+                dict(type='FocalLossCost', weight=2.0),
+                dict(box_format='xywh', type='BBoxL1Cost', weight=5.0),
+                dict(iou_mode='giou', type='IoUCost', weight=2.0),
+            ],
+            type='HungarianAssigner')),
+    type='DeformableDETR',
+    with_box_refine=False)
+optim_wrapper = dict(
+    _scope_='mmdet',
+    clip_grad=dict(max_norm=0.1, norm_type=2),
+    optimizer=dict(lr=0.0025, momentum=0.9, type='SGD', weight_decay=0.0001),
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            backbone=dict(lr_mult=0.1),
+            reference_points=dict(lr_mult=0.1),
+            sampling_offsets=dict(lr_mult=0.1))),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        _scope_='mmdet',
+        begin=0,
+        by_epoch=True,
+        end=50,
+        gamma=0.1,
+        milestones=[
+            40,
+        ],
+        type='MultiStepLR'),
+]
+resume = False
+test_cfg = dict(_scope_='mmdet', type='TestLoop')
+test_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        _scope_='mmdet',
+        ann_file='coco_annotations/instances_test.json',
+        backend_args=None,
+        data_prefix=dict(img='images/test/'),
+        data_root=
+        'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC',
+        metainfo=dict(classes=(
+            'bus',
+            'car',
+            'truck',
+            'van',
+        )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                    'pad_param',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=1,
+    persistent_workers=True,
+    sampler=dict(_scope_='mmdet', shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    _scope_='mmdet',
+    ann_file=
+    'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC/coco_annotations/instances_val.json',
+    backend_args=None,
+    format_only=False,
+    metric='bbox',
+    type='CocoMetric')
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+            'pad_param',
+        ),
+        type='PackDetInputs'),
+]
+train_cfg = dict(
+    _scope_='mmdet', max_epochs=75, type='EpochBasedTrainLoop', val_interval=5)
+train_dataloader = dict(
+    batch_sampler=dict(_scope_='mmdet', type='AspectRatioBatchSampler'),
+    batch_size=2,
+    dataset=dict(
+        _scope_='mmdet',
+        ann_file='coco_annotations/instances_train.json',
+        backend_args=None,
+        data_prefix=dict(img='images/train/'),
+        data_root=
+        'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC',
+        filter_cfg=dict(filter_empty_gt=False, min_size=32),
+        metainfo=dict(classes=(
+            'bus',
+            'car',
+            'truck',
+            'van',
+        )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='PackDetInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=1,
+    persistent_workers=True,
+    sampler=dict(_scope_='mmdet', shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='PackDetInputs'),
+]
+val_cfg = dict(_scope_='mmdet', type='ValLoop')
+val_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        _scope_='mmdet',
+        ann_file='coco_annotations/instances_val.json',
+        backend_args=None,
+        data_prefix=dict(img='images/val/'),
+        data_root=
+        'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC',
+        metainfo=dict(classes=(
+            'bus',
+            'car',
+            'truck',
+            'van',
+        )),
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                    'pad_param',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=1,
+    persistent_workers=True,
+    sampler=dict(_scope_='mmdet', shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    _scope_='mmdet',
+    ann_file=
+    'C:\\Users\\User\\Desktop\\Final Year Project\\datasets\\UA-DETRAC/coco_annotations/instances_val.json',
+    backend_args=None,
+    format_only=False,
+    metric='bbox',
+    type='CocoMetric')
+val_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+            'pad_param',
+        ),
+        type='PackDetInputs'),
+]
+vis_backends = [
+    dict(_scope_='mmdet', type='LocalVisBackend'),
+]
+visualizer = dict(
+    _scope_='mmdet',
+    name='visualizer',
+    type='DetLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = './work_dirs/detr_ua'
+
+2026/06/01 11:44:56 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/06/01 11:44:57 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.conv1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.conv1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.conv2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.conv3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.downsample.0.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.downsample.1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.0.downsample.1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.conv1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.conv2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.conv3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.1.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.conv1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.conv2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.conv3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer1.2.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.downsample.0.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.downsample.0.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.0.downsample.0.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.downsample.1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.0.downsample.1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.1.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.1.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.2.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.2.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer2.3.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer2.3.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.downsample.0.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.downsample.0.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.0.downsample.0.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.downsample.1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.0.downsample.1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.1.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.1.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.2.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.2.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.3.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.3.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.4.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.4.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer3.5.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer3.5.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.downsample.0.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.downsample.0.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.0.downsample.0.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.downsample.1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.0.downsample.1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.1.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.1.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv1.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv1.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv1.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn1.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn1.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv2.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv2.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv2.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn2.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn2.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv3.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv3.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- backbone.layer4.2.conv3.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn3.weight is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - WARNING - backbone.layer4.2.bn3.bias is skipped since its requires_grad=False
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.0.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.1.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.2.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.3.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.4.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- encoder.layers.5.self_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.0.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.1.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.2.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.3.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.4.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- decoder.layers.5.cross_attn.sampling_offsets.bias:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.weight:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.weight:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.weight:lr_mult=0.1
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.bias:lr=0.00025
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.bias:weight_decay=0.0001
+2026/06/01 11:44:58 - mmengine - INFO - paramwise_options -- reference_points_fc.bias:lr_mult=0.1
+2026/06/01 11:44:59 - mmengine - INFO - load model from: torchvision://resnet50
+2026/06/01 11:44:59 - mmengine - INFO - Loads checkpoint by torchvision backend from path: torchvision://resnet50
+2026/06/01 11:44:59 - mmengine - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: fc.weight, fc.bias
+
+Name of parameter - Initialization information
+
+level_embed - torch.Size([4, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+backbone.conv1.weight - torch.Size([64, 3, 7, 7]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.0.downsample.1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.1.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer1.2.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.0.downsample.1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.1.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.2.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer2.3.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.1.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.0.downsample.1.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.1.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.2.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.3.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.4.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer3.5.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.1.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.0.downsample.1.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.1.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+backbone.layer4.2.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+
+neck.convs.0.conv.weight - torch.Size([256, 512, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.convs.1.conv.weight - torch.Size([256, 1024, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.convs.1.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.convs.1.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.convs.2.conv.weight - torch.Size([256, 2048, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.convs.2.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.convs.2.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.extra_convs.0.conv.weight - torch.Size([256, 2048, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+neck.extra_convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+neck.extra_convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.cls_branches.0.weight - torch.Size([4, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.cls_branches.0.bias - torch.Size([4]): 
+Initialized by user-defined `init_weights` in DeformableDETRHead  
+
+bbox_head.reg_branches.0.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.reg_branches.0.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.reg_branches.0.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.reg_branches.0.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+bbox_head.reg_branches.0.4.weight - torch.Size([4, 256]): 
+Initialized by user-defined `init_weights` in DeformableDETRHead  
+
+bbox_head.reg_branches.0.4.bias - torch.Size([4]): 
+Initialized by user-defined `init_weights` in DeformableDETRHead  
+
+encoder.layers.0.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.3.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.4.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.self_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+encoder.layers.5.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.0.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.1.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.2.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.3.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.4.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.self_attn.attn.in_proj_weight - torch.Size([768, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.value_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.output_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.cross_attn.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.ffn.layers.0.0.weight - torch.Size([1024, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.ffn.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.ffn.layers.1.weight - torch.Size([256, 1024]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.ffn.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+decoder.layers.5.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+query_embedding.weight - torch.Size([300, 512]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+reference_points_fc.weight - torch.Size([2, 256]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+
+reference_points_fc.bias - torch.Size([2]): 
+The value is the same before and after calling `init_weights` of DeformableDETR  
+2026/06/01 11:45:00 - mmengine - INFO - Load checkpoint from https://download.openmmlab.com/mmdetection/v3.0/deformable_detr/deformable-detr_r50_16xb2-50e_coco/deformable-detr_r50_16xb2-50e_coco_20221029_210934-6bc7d21b.pth
+2026/06/01 11:45:00 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/06/01 11:45:00 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+2026/06/01 11:45:00 - mmengine - INFO - Checkpoints will be saved to C:\Users\User\Desktop\Final Year Project\benchmark\transformer_detectors\work_dirs\detr_ua.
+2026/06/01 11:45:18 - mmengine - INFO - Epoch(train)  [1][   50/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 3 days, 4:09:23  time: 0.3582  data_time: 0.0564  memory: 3220  grad_norm: 280.5184  loss: 18.4121  loss_cls: 2.2038  loss_bbox: 0.1925  loss_iou: 0.5603  d0.loss_cls: 2.3384  d0.loss_bbox: 0.1973  d0.loss_iou: 0.5676  d1.loss_cls: 2.3667  d1.loss_bbox: 0.1950  d1.loss_iou: 0.5614  d2.loss_cls: 2.3646  d2.loss_bbox: 0.1908  d2.loss_iou: 0.5584  d3.loss_cls: 2.3277  d3.loss_bbox: 0.1925  d3.loss_iou: 0.5589  d4.loss_cls: 2.2835  d4.loss_bbox: 0.1919  d4.loss_iou: 0.5609
+2026/06/01 11:45:33 - mmengine - INFO - Epoch(train)  [1][  100/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 22:17:26  time: 0.3031  data_time: 0.0016  memory: 3220  grad_norm: 229.0655  loss: 17.7252  loss_cls: 2.1115  loss_bbox: 0.1978  loss_iou: 0.5280  d0.loss_cls: 2.2599  d0.loss_bbox: 0.1972  d0.loss_iou: 0.5338  d1.loss_cls: 2.2907  d1.loss_bbox: 0.1952  d1.loss_iou: 0.5276  d2.loss_cls: 2.2795  d2.loss_bbox: 0.1953  d2.loss_iou: 0.5273  d3.loss_cls: 2.2360  d3.loss_bbox: 0.1973  d3.loss_iou: 0.5328  d4.loss_cls: 2.1914  d4.loss_bbox: 0.1962  d4.loss_iou: 0.5280
+2026/06/01 11:45:48 - mmengine - INFO - Epoch(train)  [1][  150/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 20:21:41  time: 0.3035  data_time: 0.0018  memory: 3220  grad_norm: 253.0478  loss: 17.1200  loss_cls: 2.0409  loss_bbox: 0.1750  loss_iou: 0.5080  d0.loss_cls: 2.2206  d0.loss_bbox: 0.1818  d0.loss_iou: 0.5232  d1.loss_cls: 2.2222  d1.loss_bbox: 0.1754  d1.loss_iou: 0.5119  d2.loss_cls: 2.2134  d2.loss_bbox: 0.1753  d2.loss_iou: 0.5103  d3.loss_cls: 2.1732  d3.loss_bbox: 0.1758  d3.loss_iou: 0.5086  d4.loss_cls: 2.1236  d4.loss_bbox: 0.1743  d4.loss_iou: 0.5066
+2026/06/01 11:46:03 - mmengine - INFO - Epoch(train)  [1][  200/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 19:04:56  time: 0.2976  data_time: 0.0020  memory: 3220  grad_norm: 257.0113  loss: 16.9462  loss_cls: 1.9584  loss_bbox: 0.1753  loss_iou: 0.5596  d0.loss_cls: 2.1734  d0.loss_bbox: 0.1748  d0.loss_iou: 0.5686  d1.loss_cls: 2.1570  d1.loss_bbox: 0.1735  d1.loss_iou: 0.5482  d2.loss_cls: 2.1349  d2.loss_bbox: 0.1738  d2.loss_iou: 0.5534  d3.loss_cls: 2.0944  d3.loss_bbox: 0.1715  d3.loss_iou: 0.5539  d4.loss_cls: 2.0409  d4.loss_bbox: 0.1752  d4.loss_iou: 0.5595
+2026/06/01 11:46:18 - mmengine - INFO - Epoch(train)  [1][  250/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 18:12:24  time: 0.2951  data_time: 0.0018  memory: 3220  grad_norm: 270.9095  loss: 16.3496  loss_cls: 1.8990  loss_bbox: 0.1764  loss_iou: 0.5070  d0.loss_cls: 2.1287  d0.loss_bbox: 0.1849  d0.loss_iou: 0.5174  d1.loss_cls: 2.1091  d1.loss_bbox: 0.1756  d1.loss_iou: 0.5053  d2.loss_cls: 2.0800  d2.loss_bbox: 0.1781  d2.loss_iou: 0.5086  d3.loss_cls: 2.0322  d3.loss_bbox: 0.1767  d3.loss_iou: 0.5054  d4.loss_cls: 1.9824  d4.loss_bbox: 0.1763  d4.loss_iou: 0.5065
+2026/06/01 11:46:33 - mmengine - INFO - Epoch(train)  [1][  300/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 17:40:21  time: 0.2965  data_time: 0.0019  memory: 3220  grad_norm: 300.9784  loss: 16.0295  loss_cls: 1.8397  loss_bbox: 0.1839  loss_iou: 0.5041  d0.loss_cls: 2.0733  d0.loss_bbox: 0.1882  d0.loss_iou: 0.5135  d1.loss_cls: 2.0382  d1.loss_bbox: 0.1866  d1.loss_iou: 0.5056  d2.loss_cls: 2.0289  d2.loss_bbox: 0.1856  d2.loss_iou: 0.5032  d3.loss_cls: 1.9790  d3.loss_bbox: 0.1848  d3.loss_iou: 0.5054  d4.loss_cls: 1.9254  d4.loss_bbox: 0.1819  d4.loss_iou: 0.5023
+2026/06/01 11:46:47 - mmengine - INFO - Epoch(train)  [1][  350/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 17:14:22  time: 0.2949  data_time: 0.0019  memory: 3220  grad_norm: 333.4608  loss: 15.8272  loss_cls: 1.7470  loss_bbox: 0.1813  loss_iou: 0.5509  d0.loss_cls: 2.0208  d0.loss_bbox: 0.1847  d0.loss_iou: 0.5605  d1.loss_cls: 1.9721  d1.loss_bbox: 0.1788  d1.loss_iou: 0.5466  d2.loss_cls: 1.9496  d2.loss_bbox: 0.1831  d2.loss_iou: 0.5515  d3.loss_cls: 1.9014  d3.loss_bbox: 0.1805  d3.loss_iou: 0.5466  d4.loss_cls: 1.8439  d4.loss_bbox: 0.1805  d4.loss_iou: 0.5475
+2026/06/01 11:47:02 - mmengine - INFO - Epoch(train)  [1][  400/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 16:53:48  time: 0.2943  data_time: 0.0020  memory: 3220  grad_norm: 229.4546  loss: 15.6161  loss_cls: 1.6812  loss_bbox: 0.2020  loss_iou: 0.5595  d0.loss_cls: 1.9851  d0.loss_bbox: 0.1990  d0.loss_iou: 0.5633  d1.loss_cls: 1.9099  d1.loss_bbox: 0.1990  d1.loss_iou: 0.5575  d2.loss_cls: 1.8784  d2.loss_bbox: 0.2007  d2.loss_iou: 0.5633  d3.loss_cls: 1.8259  d3.loss_bbox: 0.1999  d3.loss_iou: 0.5620  d4.loss_cls: 1.7709  d4.loss_bbox: 0.2020  d4.loss_iou: 0.5564
+2026/06/01 11:47:18 - mmengine - INFO - Epoch(train)  [1][  450/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 17:07:31  time: 0.3153  data_time: 0.0019  memory: 3220  grad_norm: 241.8378  loss: 14.7145  loss_cls: 1.5830  loss_bbox: 0.1821  loss_iou: 0.5118  d0.loss_cls: 1.9188  d0.loss_bbox: 0.1833  d0.loss_iou: 0.5204  d1.loss_cls: 1.8265  d1.loss_bbox: 0.1825  d1.loss_iou: 0.5194  d2.loss_cls: 1.7947  d2.loss_bbox: 0.1814  d2.loss_iou: 0.5136  d3.loss_cls: 1.7363  d3.loss_bbox: 0.1805  d3.loss_iou: 0.5125  d4.loss_cls: 1.6751  d4.loss_bbox: 0.1816  d4.loss_iou: 0.5113
+2026/06/01 11:47:37 - mmengine - INFO - Epoch(train)  [1][  500/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 18:41:40  time: 0.3806  data_time: 0.0034  memory: 3220  grad_norm: 241.5361  loss: 14.3097  loss_cls: 1.4999  loss_bbox: 0.1845  loss_iou: 0.5242  d0.loss_cls: 1.8378  d0.loss_bbox: 0.1897  d0.loss_iou: 0.5344  d1.loss_cls: 1.7424  d1.loss_bbox: 0.1878  d1.loss_iou: 0.5241  d2.loss_cls: 1.7119  d2.loss_bbox: 0.1850  d2.loss_iou: 0.5250  d3.loss_cls: 1.6575  d3.loss_bbox: 0.1829  d3.loss_iou: 0.5226  d4.loss_cls: 1.5921  d4.loss_bbox: 0.1841  d4.loss_iou: 0.5238
+2026/06/01 11:47:56 - mmengine - INFO - Epoch(train)  [1][  550/10205]  base_lr: 2.5000e-03 lr: 2.5000e-03  eta: 2 days, 20:00:04  time: 0.3818  data_time: 0.0034  memory: 3220  grad_norm: 193.7427  loss: 13.5301  loss_cls: 1.3863  loss_bbox: 0.1812  loss_iou: 0.4954  d0.loss_cls: 1.7697  d0.loss_bbox: 0.1858  d0.loss_iou: 0.5086  d1.loss_cls: 1.6548  d1.loss_bbox: 0.1797  d1.loss_iou: 0.4935  d2.loss_cls: 1.6132  d2.loss_bbox: 0.1815  d2.loss_iou: 0.4961  d3.loss_cls: 1.5488  d3.loss_bbox: 0.1805  d3.loss_iou: 0.4948  d4.loss_cls: 1.4822  d4.loss_bbox: 0.1811  d4.loss_iou: 0.4970

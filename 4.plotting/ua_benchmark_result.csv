@@ -1,0 +1,12 @@
+Model,Architecture,mAP@50,mAP@50-95,Latency,FPS
+YOLOv8m,One-Stage,0.981,0.865,13.4,74.6
+YOLOv10m,One-Stage,0.982,0.861,12.7,78.7
+YOLOv11m,One-Stage,0.983,0.865,13.5,74.1
+YOLOv26m,One-Stage,0.986,0.868,13.3,75.2
+FCOS,One-Stage,0.971,0.833,49.3,20.3
+Cascade R-CNN,Two-Stage,0.969,0.821,99,10.1
+Faster R-CNN,Two-Stage,0.967,0.794,67.9,14.7
+Sparse R-CNN,Two-Stage,0.871,0.641,66.3,15.1
+RT-DETR,Transformer,0.9755,0.8505,29.6,33.8
+DINO,Transformer,0.978,0.84,112.5,8.9
+Deformable DETR,Transformer,0.598,0.425,78.3,12.8
