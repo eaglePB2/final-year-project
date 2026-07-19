@@ -1,15 +1,9 @@
-import sys
-import os
-
-sys.path.append(os.path.abspath(os.path.dirname(__name__)))
-
 # cascade-rcnn_ua_retest.py
 _base_ = [
     './_base_/custom_model/cascade-rcnn.py',
-    './_base_/datasets/ua_detrac_data.py',
+    './_base_/datasets_config/ua_detrac_data.py',
 ]
 
-# 4. 纯粹的测试流水线
 test_pipeline = [
     dict(type='LoadImageFromFile'),
     dict(type='Resize', scale=(640, 640), keep_ratio=True), 
