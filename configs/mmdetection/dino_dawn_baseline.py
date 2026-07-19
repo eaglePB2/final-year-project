@@ -1,15 +1,9 @@
-import sys
-import os
-
-sys.path.append(os.path.abspath(os.path.dirname(__name__)))
-
 _base_ = [
-    'mmdet::dino/dino-4scale_r50_8xb2-12e_coco.py',
+    './_base_/custom_model/dino.py',
+    './_base_/datasets_config/dawn_data.py'
 ]
 
-from _base_.dawn_data import *
-
-load_from = './work_dirs/dino_ua/best.pth'
+load_from = '/workspace/outputs/mmdetection/dino_dawn_baseline/best_coco_bbox_mAP_epoch_1.pth'
 
 model = dict(
     bbox_head=dict(num_classes=4)
